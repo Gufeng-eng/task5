@@ -10,21 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_225402) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_235121) do
   create_table "rooms", force: :cascade do |t|
-    t.string "name"
+    t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
   create_table "tickets", force: :cascade do |t|
-    t.string "title"
-    t.text "description"
-    t.string "status"
+    t.string "title", null: false
+    t.text "description", null: false
+    t.string "status", default: "Open", null: false
     t.integer "room_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_tickets_on_created_at"
     t.index ["room_id"], name: "index_tickets_on_room_id"
+    t.index ["status"], name: "index_tickets_on_status"
   end
 
   add_foreign_key "tickets", "rooms"

@@ -75,3 +75,17 @@ bin/rails test
 http://localhost:3000/up
 
 Expected response: HTTP 200 OK.
+## Task 6 - Database Improvements
+
+- Added NOT NULL constraints.
+- Added a default ticket status.
+- Added indexes for status and created_at.
+- Added Room and Ticket associations.
+- Added model validations.
+- Added six model tests.
+
+### Test Results
+
+- Rails tests: 20 tests, 28 assertions.
+- System tests: 1 test, 2 assertions.
+- No failures or errors.
