@@ -1,9 +1,7 @@
-name: CI
-
 on:
   pull_request:
   push:
-    branches: [ main ]
+    branches: [ main, task6 ]
 
 jobs:
   scan_ruby:
