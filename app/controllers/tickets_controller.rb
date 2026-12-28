@@ -3,9 +3,29 @@ class TicketsController < ApplicationController
 
   # GET /tickets or /tickets.json
   def index
-    @tickets = Ticket.all
+  @tickets = Ticket.includes(:room).all
+
+  if params[:search].present?
+    @tickets = @tickets.where(
+      "title LIKE ?", "%#{params[:search]}%"
+    )
   end
 
+  if params[:status].present?
+    @tickets = @tickets.where(status: params[:status])
+  end
+
+  if params[:sort] == "oldest"
+    @tickets = @tickets.order(created_at: :asc)
+  else
+    @tickets = @tickets.order(created_at: :desc)
+  end
+
+  @page = [ params[:page].to_i, 1 ].max
+  @total_pages = [ (@tickets.count / 5.0).ceil, 1 ].max
+  @page = [ @page, @total_pages ].min
+  @tickets = @tickets.limit(5).offset((@page - 1) * 5)
+end
   # GET /tickets/1 or /tickets/1.json
   def show
   end

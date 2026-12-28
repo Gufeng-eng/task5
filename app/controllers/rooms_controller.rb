@@ -1,11 +1,27 @@
 class RoomsController < ApplicationController
   before_action :set_room, only: %i[ show edit update destroy ]
 
-  # GET /rooms or /rooms.json
-  def index
-    @rooms = Room.all
+# GET /rooms or /rooms.json
+def index
+  @rooms = Room.all
+
+  if params[:search].present?
+    @rooms = @rooms.where(
+      "name LIKE ?", "%#{params[:search]}%"
+    )
   end
 
+  if params[:sort] == "desc"
+    @rooms = @rooms.order(name: :desc)
+  else
+    @rooms = @rooms.order(name: :asc)
+  end
+
+  @page = [ params[:page].to_i, 1 ].max
+  @total_pages = [ (@rooms.count / 5.0).ceil, 1 ].max
+  @page = [ @page, @total_pages ].min
+  @rooms = @rooms.limit(5).offset((@page - 1) * 5)
+end
   # GET /rooms/1 or /rooms/1.json
   def show
   end

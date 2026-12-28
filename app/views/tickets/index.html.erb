@@ -1,16 +1,54 @@
-<p style="color: green"><%= notice %></p>
+<p class="notice"><%= notice %></p>
 
-<% content_for :title, "Tickets" %>
+<main class="page-container">
+  <div class="page-header">
+    <h1>Tickets</h1>
+    <%= link_to "New ticket", new_ticket_path, class: "btn" %>
+  </div>
 
-<h1>Tickets</h1>
+  <%= form_with url: tickets_path, method: :get, class: "filter-form" do |form| %>
+    <%= form.label :search, "Search tickets" %>
+    <%= form.text_field :search, value: params[:search], placeholder: "Ticket title" %>
 
-<div id="tickets">
-  <% @tickets.each do |ticket| %>
-    <%= render ticket %>
-    <p>
-      <%= link_to "Show this ticket", ticket %>
-    </p>
+    <%= form.label :status, "Status" %>
+    <%= form.select :status, [["All statuses", ""]] + Ticket.distinct.order(:status).pluck(:status).map { |status| [status, status] }, selected: params[:status] %>
+
+    <%= form.label :sort, "Sort by" %>
+    <%= form.select :sort, [["Newest first", "newest"], ["Oldest first", "oldest"]], selected: params[:sort] %>
+
+    <%= form.submit "Filter", class: "btn" %>
+    <%= link_to "Reset", tickets_path, class: "btn-secondary" %>
   <% end %>
-</div>
 
-<%= link_to "New ticket", new_ticket_path %>
+  <div id="tickets" class="record-list">
+    <% @tickets.each do |ticket| %>
+      <div class="record-card">
+        <h2><%= ticket.title %></h2>
+
+        <p><%= ticket.description %></p>
+        <p>Room: <%= ticket.room.name %></p>
+        <p>Status: <strong><%= ticket.status %></strong></p>
+        <p>Created: <%= ticket.created_at.strftime("%Y-%m-%d") %></p>
+
+        <%= link_to "Show this ticket", ticket, class: "btn" %>
+        <%= link_to "Edit", edit_ticket_path(ticket), class: "btn-secondary" %>
+      </div>
+    <% end %>
+
+    <% if @tickets.empty? %>
+      <p>No tickets found.</p>
+    <% end %>
+  </div>
+
+  <div class="pagination">
+    <% if @page > 1 %>
+      <%= link_to "Previous", tickets_path(search: params[:search], status: params[:status], sort: params[:sort], page: @page - 1) %>
+    <% end %>
+
+    <span>Page <%= @page %> of <%= @total_pages %></span>
+
+    <% if @page < @total_pages %>
+      <%= link_to "Next", tickets_path(search: params[:search], status: params[:status], sort: params[:sort], page: @page + 1) %>
+    <% end %>
+  </div>
+</main>

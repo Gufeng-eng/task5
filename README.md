@@ -89,3 +89,14 @@ Expected response: HTTP 200 OK.
 - Rails tests: 20 tests, 28 assertions.
 - System tests: 1 test, 2 assertions.
 - No failures or errors.
+## Task 7 - Search, Filtering and Pagination
+
+- Added room search by name.
+- Added ticket search by title.
+- Added ticket status filtering.
+- Added sorting for rooms and tickets.
+- Added pagination with five records per page.
+- Displayed ticket counts for each room.
+- Improved the user interface with CSS.
+- Added responsive page layouts.
+- Enabled GitHub Actions for the task7 branch.

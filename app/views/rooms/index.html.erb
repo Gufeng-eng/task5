@@ -1,16 +1,47 @@
-<p style="color: green"><%= notice %></p>
+<p class="notice"><%= notice %></p>
 
-<% content_for :title, "Rooms" %>
+<main class="page-container">
+  <div class="page-header">
+    <h1>Rooms</h1>
+    <%= link_to "New room", new_room_path, class: "btn" %>
+  </div>
 
-<h1>Rooms</h1>
+  <%= form_with url: rooms_path, method: :get, class: "filter-form" do |form| %>
+    <%= form.label :search, "Search rooms" %>
+    <%= form.text_field :search, value: params[:search], placeholder: "Room name" %>
 
-<div id="rooms">
-  <% @rooms.each do |room| %>
-    <%= render room %>
-    <p>
-      <%= link_to "Show this room", room %>
-    </p>
+    <%= form.label :sort, "Sort by" %>
+    <%= form.select :sort, [["Name A-Z", "asc"], ["Name Z-A", "desc"]], selected: params[:sort] %>
+
+    <%= form.submit "Search", class: "btn" %>
+    <%= link_to "Reset", rooms_path, class: "btn-secondary" %>
   <% end %>
-</div>
 
-<%= link_to "New room", new_room_path %>
+  <div id="rooms" class="record-list">
+    <% @rooms.each do |room| %>
+      <div class="record-card">
+        <h2><%= room.name %></h2>
+        <p>Tickets: <%= room.tickets.count %></p>
+
+        <%= link_to "Show this room", room, class: "btn" %>
+        <%= link_to "Edit", edit_room_path(room), class: "btn-secondary" %>
+      </div>
+    <% end %>
+
+    <% if @rooms.empty? %>
+      <p>No rooms found.</p>
+    <% end %>
+  </div>
+
+  <div class="pagination">
+    <% if @page > 1 %>
+      <%= link_to "Previous", rooms_path(search: params[:search], sort: params[:sort], page: @page - 1) %>
+    <% end %>
+
+    <span>Page <%= @page %> of <%= @total_pages %></span>
+
+    <% if @page < @total_pages %>
+      <%= link_to "Next", rooms_path(search: params[:search], sort: params[:sort], page: @page + 1) %>
+    <% end %>
+  </div>
+</main>
