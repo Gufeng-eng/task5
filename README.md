@@ -100,3 +100,123 @@ Expected response: HTTP 200 OK.
 - Improved the user interface with CSS.
 - Added responsive page layouts.
 - Enabled GitHub Actions for the task7 branch.
+## Task 8 - Final Project
+
+### Project Description
+
+Campus Desk is a Ruby on Rails web application
+for managing campus rooms and maintenance tickets.
+
+### Technologies
+
+- Ruby 3.4.13
+- Ruby on Rails 8.1.4.1
+- SQLite
+- HTML and CSS
+- Git and GitHub
+- GitHub Actions
+
+### Installation
+
+```bash
+git clone https://github.com/Gufeng-eng/task5.git
+cd task5
+bundle install
+bin/rails db:prepare
+bin/rails db:seed
+bin/rails server
+```
+
+Open http://localhost:3000 in your browser.
+
+### Main Features
+
+- Create, view, edit and delete rooms.
+- Create, view, edit and delete tickets.
+- Search rooms by name.
+- Search tickets by title.
+- Filter tickets by status.
+- Sort rooms and tickets.
+- Pagination with five records per page.
+- Display the number of tickets for each room.
+- Database constraints and model validations.
+- Responsive user interface.
+
+### Database ER Diagram
+
+```mermaid
+erDiagram
+    ROOMS ||--o{ TICKETS : has
+
+    ROOMS {
+        integer id PK
+        string name
+        datetime created_at
+        datetime updated_at
+    }
+
+    TICKETS {
+        integer id PK
+        integer room_id FK
+        string title
+        text description
+        string status
+        datetime created_at
+        datetime updated_at
+    }
+```
+
+One room can have many tickets.
+Each ticket belongs to one room.
+
+### Route Reference
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| GET | / | Home page |
+| GET | /rooms | List rooms |
+| GET | /rooms/new | New room form |
+| POST | /rooms | Create room |
+| GET | /rooms/:id | Show room |
+| GET | /rooms/:id/edit | Edit room form |
+| PATCH | /rooms/:id | Update room |
+| DELETE | /rooms/:id | Delete room |
+| GET | /tickets | List tickets |
+| GET | /tickets/new | New ticket form |
+| POST | /tickets | Create ticket |
+| GET | /tickets/:id | Show ticket |
+| GET | /tickets/:id/edit | Edit ticket form |
+| PATCH | /tickets/:id | Update ticket |
+| DELETE | /tickets/:id | Delete ticket |
+| GET | /up | Health check |
+
+### Testing
+
+```bash
+bin/rubocop
+bin/rails test
+bin/rails test:system
+```
+
+### Continuous Integration
+
+GitHub Actions runs the following checks:
+
+- Ruby security scan
+- JavaScript security scan
+- Code style checks
+- Rails tests
+- System tests
+
+### Environment Configuration
+
+SQLite is used for local development.
+See `.env.example` for environment configuration.
+
+### Video Demonstration
+
+Video link: To be added.
+
+### Author
+
+Gufeng-eng

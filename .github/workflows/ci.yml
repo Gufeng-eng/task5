@@ -1,7 +1,7 @@
 on:
   pull_request:
   push:
-    branches: [ main, task6,task7 ]
+    branches: [ main, task6,task7,task8 ]
 
 jobs:
   scan_ruby:
