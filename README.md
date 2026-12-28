@@ -215,7 +215,10 @@ See `.env.example` for environment configuration.
 
 ### Video Demonstration
 
-Video link: To be added.
+The project demonstration video is submitted separately
+as an MP4 file.
+
+File name: Campus_Desk_Task8_Demo.mp4
 
 ### Author
 
